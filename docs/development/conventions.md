@@ -1,0 +1,1 @@
+# Development Conventions\nUse typed Python, validation, tests and small reviewed changes.\n

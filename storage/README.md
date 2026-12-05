@@ -1,0 +1,1 @@
+# Storage Architecture\nUse private object storage in production. Do not store persistent user files on ephemeral application disks.\n

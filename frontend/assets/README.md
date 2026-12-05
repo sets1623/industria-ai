@@ -1,0 +1,1 @@
+# Frontend Assets\nIcons and approved static assets.\n

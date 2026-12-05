@@ -1,0 +1,47 @@
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+node_modules/
+.DS_Store
+.vscode/
+.idea/
+*.log
+storage/uploads/*
+storage/processed/*
+!storage/uploads/.gitkeep
+!storage/processed/.gitkeep
+backend/industria.db
+
+# Local backup archives
+*.zip
+
+# Local backups and review snapshots
+*.bak
+*.backup
+*.before-*
+*.before_*
+*.assistant-backup
+
+# Local review copies
+/app-js-for-review.txt
+/industria-app-js.txt
+/industria-styles-css.txt
+/styles-css-for-review.txt
+
+# Local account and test files
+/backend/create_account.py
+/backend/test-image-preview.png
+/backend/test-yolo-*.jpg
+/frontend/frontend/

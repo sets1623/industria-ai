@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a36">
+<title>INDUSTRIA AI | Industrial Intelligence</title>
+<link rel="stylesheet" href="/css/styles.css?v=analysislayout20261111">
+</head>
+<body>
+
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-icon">I</span>
+      <div>INDUSTRIA <small>AI PLATFORM</small></div>
+    </div>
+
+    <p class="eyebrow">INDUSTRIAL DATA INTELLIGENCE</p>
+    <h1 id="authHeading">Welcome back.</h1>
+    <p class="auth-description" id="authDescription">
+      Sign in to access your industrial intelligence workspace.
+    </p>
+
+    <form id="loginForm">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" autocomplete="email"
+        placeholder="you@example.com" required>
+
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password"
+        autocomplete="current-password" required>
+
+      <button class="primary-button auth-submit" type="submit">
+        Sign in →
+      </button>
+    </form>
+
+    <form id="registerForm" hidden>
+      <label for="registerName">Full name</label>
+      <input id="registerName" type="text" maxlength="120"
+        autocomplete="name" required>
+
+      <label for="registerEmail">Email address</label>
+      <input id="registerEmail" type="email" autocomplete="email" required>
+
+      <label for="registerPassword">Password</label>
+      <input id="registerPassword" type="password"
+        minlength="12" maxlength="128" autocomplete="new-password"
+        placeholder="At least 12 characters" required>
+
+      <button class="primary-button auth-submit" type="submit">
+        Create account →
+      </button>
+    </form>
+
+    <p id="authMessage" class="auth-message" role="status"></p>
+
+    <p class="auth-switch" id="authSwitch">
+      New to INDUSTRIA AI?
+      <button type="button" id="showRegister">Create an account</button>
+    </p>
+  </div>
+</section>
+
+<div class="app" hidden>
+<aside class="sidebar">
+  <a class="brand" href="#">
+    <span class="brand-icon">I</span>
+    <span>INDUSTRIA <small>AI PLATFORM</small></span>
+  </a>
+  <div class="workspace"><span class="dot"></span> Personal Workspace</div>
+  <p class="nav-label">WORKSPACE</p>
+  <nav>
+    <a class="nav-item active" href="#overview"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span> Overview</a>
+    <a class="nav-item" href="#projects"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span> Projects</a>
+    <a class="nav-item" href="#annotation-studio"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15z"/></svg></span> Annotation Studio</a>
+    <a class="nav-item" href="#dataset-manager"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span> Datasets</a>
+    <a class="nav-item" href="#quality"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 22 7-4V6l-7-4-7 4v12z"/><path d="m9 12 2 2 4-4"/></svg></span> Quality Assurance</a>
+  </nav>
+  <p class="nav-label">INTELLIGENCE</p>
+  <nav>
+    <a class="nav-item" href="#assistant-chat"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2z"/></svg></span> AI Assistant</a>
+    <a class="nav-item" href="#analytics"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7M2 20h20"/></svg></span> Analytics</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <a class="nav-item" href="#settings"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-2 .9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-2-.9l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 2-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 2 .9l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2z"/></svg></span> Settings</a>
+    <div class="profile">
+      <div class="avatar">TS</div>
+      <div><strong>Workspace Owner</strong><small>Personal account</small></div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="breadcrumb">Workspace <span>/</span> Overview</div>
+  <div class="top-actions">
+    <span class="system-status"><i></i> System online</span>
+    <button type="button" id="logoutButton" class="auth-logout">Log out</button>
+    <button class="icon-button" aria-label="Notifications">♧</button>
+    <div class="avatar">TS</div>
+  </div>
+</header>
+
+<div class="content">
+<section class="welcome" id="overview">
+  <div>
+    <p class="eyebrow">INDUSTRIAL DATA INTELLIGENCE</p>
+    <h1>Welcome to your workspace.</h1>
+    <p>Transform raw industrial data into trusted AI-ready datasets.</p>
+  </div>
+  <button class="primary-button" id="createProject">＋ Create project</button>
+</section>
+
+<section class="stats">
+  <article class="stat-card"><div class="stat-top"><span>Projects</span><b>▣</b></div><strong>00</strong><small>Your industrial workspaces</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Datasets</span><b>▤</b></div><strong>00</strong><small>Registered datasets</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Annotations</span><b>✳</b></div><strong>00</strong><small>Completed annotations</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Quality score</span><b>◈</b></div><strong>—</strong><small>Available after review</small></article>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-heading"><div><h2>Recent projects</h2><p>Manage your industrial annotation projects.</p></div><button class="outline-button" id="viewProjects">View all projects →</button></div>
+  <div class="empty-state">
+    <div class="empty-icon">▣</div>
+    <h3>Your workspace starts here</h3>
+    <p>Create your first project to organize industrial data, annotation tasks and quality reviews.</p>
+    <button class="primary-button" id="emptyCreate">＋ Create your first project</button>
+  </div>
+</section>
+
+
+<section class="section" id="dataset-manager">
+  <div class="section-heading">
+    <div>
+      <h2>Dataset Management</h2>
+      <p>Upload and organize real industrial data.</p>
+    </div>
+  </div>
+  <form id="datasetUploadForm" class="dataset-upload">
+    <label for="datasetProject">Select project</label>
+    <select id="datasetProject" name="project_id" required>
+      <option value="">Loading projects...</option>
+    </select>
+    <label for="datasetName">Dataset name</label>
+    <input id="datasetName" name="name" maxlength="120"
+      placeholder="e.g. Transformer Sensor Readings" required>
+    <label for="datasetDescription">Description</label>
+    <textarea id="datasetDescription" name="description"
+      placeholder="Describe the dataset (optional)"></textarea>
+    <label for="datasetFile">Choose file</label>
+    <input id="datasetFile" name="file" type="file"
+      accept=".jpg,.jpeg,.png,.mp4,.avi,.mov,.csv,.pdf" required>
+    <small>Images, videos, CSV sensor data and PDF. Maximum 100 MB.</small>
+    <button class="primary-button" type="submit">Upload dataset →</button>
+  </form>
+  <div id="datasetList" class="dataset-list">
+    <p>No datasets loaded yet.</p>
+  </div>
+
+  <section id="datasetAnalysis" class="dataset-analysis" hidden>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">INDUSTRIAL DATA INTELLIGENCE</p>
+        <h2>Smart Dataset Analysis</h2>
+        <p id="analysisNotice">Dataset analysis results will appear here.</p>
+      </div>
+      <div class="analysis-actions">
+        <button type="button" id="downloadQualityReport"
+          class="primary-button" disabled>
+          Download Quality Report ↓
+        </button>
+        <button type="button" id="closeAnalysis">
+          Close Analysis
+        </button>
+      </div>
+    </div>
+
+    <div id="analysisOverview" class="analysis-overview"></div>
+
+    <h3>Data Quality Dimensions</h3>
+    <div id="analysisDimensions" class="analysis-overview"></div>
+
+    <h3>Quality Recommendations</h3>
+    <div id="analysisRecommendations"></div>
+
+    <h3>Column Analysis</h3>
+    <div id="analysisColumns"></div>
+
+    <h3>Dataset Preview</h3>
+    <div id="analysisPreview"></div>
+
+    <section id="industrialIntelligence" class="industrial-intelligence">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SENSOR VALIDATION ENGINE</p>
+          <h2>Industrial Intelligence</h2>
+          <p>Detect sensor irregularities and validate industrial operating data.</p>
+        </div>
+      </div>
+
+      <div class="industrial-config">
+        <div>
+          <label for="industrialTimestamp">Timestamp column (optional)</label>
+          <input id="industrialTimestamp" type="text"
+            placeholder="e.g. timestamp">
+        </div>
+
+        <div>
+          <label for="industrialFlatline">Flatline minimum run</label>
+          <input id="industrialFlatline" type="number"
+            min="3" max="50000" value="5">
+        </div>
+
+        <div>
+          <label for="industrialSpike">Spike threshold (MAD)</label>
+          <input id="industrialSpike" type="number"
+            min="0.01" max="100" step="0.1" value="6">
+        </div>
+
+        <div class="industrial-config-wide">
+          <label for="industrialLimits">Engineering limits (JSON)</label>
+          <textarea id="industrialLimits" rows="4"
+            placeholder='{"voltage":{"min":200,"max":250},"temperature":{"min":0,"max":80}}'></textarea>
+          <small>Enter only verified engineering limits for your equipment. Leave empty if none are configured.</small>
+        </div>
+
+        <div class="industrial-config-wide">
+          <label for="industrialTargets">Target columns (comma-separated, optional)</label>
+          <input id="industrialTargets" type="text"
+            placeholder="e.g. target, class, pass_fail">
+        </div>
+
+        <button type="button" class="primary-button"
+          id="runIndustrialIntelligence">
+          Run Industrial Intelligence →
+        </button>
+      </div>
+
+      <p id="industrialStatus" role="status">
+        Configure the validation settings and run the industrial intelligence engine.
+      </p>
+
+      <div id="industrialOverview" class="analysis-overview"></div>
+
+      <h3>Sensor Summary</h3>
+      <div id="industrialSensors"></div>
+
+      <h3>Detection Categories</h3>
+      <div id="industrialCategories" class="analysis-overview"></div>
+
+      <h3>Industrial Alert Register</h3>
+      <div id="industrialAlerts"></div>
+    </section>
+  </section>
+</section>
+
+
+<section class="section annotation-workspace" id="annotation-studio">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">COMPUTER VISION WORKSPACE</p>
+      <h2>Industrial Image Annotation Studio</h2>
+      <p>Draw, label and save industrial objects and defects.</p>
+    </div>
+  </div>
+
+  <div class="annotation-controls">
+    <div>
+      <label for="annotationProject">Select project</label>
+      <select id="annotationProject">
+        <option value="">Loading projects...</option>
+      </select>
+    </div>
+    <div>
+      <label for="annotationImage">Select image dataset</label>
+      <select id="annotationImage" disabled>
+        <option value="">Select a project first</option>
+      </select>
+    </div>
+    <div>
+      <label for="annotationClass">Object / defect label</label>
+      <input id="annotationClass" maxlength="120"
+        placeholder="e.g. Transformer, Crack, Corrosion">
+    </div>
+    <button class="primary-button" id="saveAnnotation" disabled>
+      Save annotation
+    </button>
+
+    <button class="primary-button" id="autoAnnotate" type="button" disabled>
+      Auto Annotate
+    </button>
+  </div>
+
+  <div class="annotation-layout">
+    <div class="annotation-canvas-panel">
+      <div class="annotation-toolbar">
+        <span id="annotationImageStatus">Select an image to begin</span>
+        <button class="outline-button" id="clearCurrentBox" type="button">
+          Clear current box
+        </button>
+      </div>
+      <div class="annotation-canvas-wrap">
+        <canvas id="annotationCanvas" width="1000" height="650"></canvas>
+        <div id="annotationCanvasEmpty">
+          <span>✳</span>
+          <h3>Your annotation canvas</h3>
+          <p>Select an uploaded image dataset to begin drawing.</p>
+        </div>
+      </div>
+      <p class="annotation-help">
+        Click and drag on the image to draw a bounding box.
+        Coordinates are saved relative to the original image.
+      </p>
+    </div>
+
+    <aside class="annotation-sidebar">
+      <h3>Saved annotations</h3>
+      <p id="annotationCount">0 annotations</p>
+      <div id="annotationList">
+        <p>No annotations saved yet.</p>
+      </div>
+
+      <div class="ai-prediction-panel">
+        <h3>AI Predictions</h3>
+        <p id="aiModelNotice">
+          YOLOv8n - General COCO object detection, not industrial defect detection.
+        </p>
+        <p id="aiPredictionStatus">No AI predictions yet.</p>
+        <div id="aiPredictionList">
+          <p>Run Auto Annotate to review detected objects.</p>
+        </div>
+      </div>
+      <button class="outline-button" id="exportYolo" disabled>
+        Export YOLO labels
+      </button>
+      <a id="downloadYolo" hidden download="annotations.txt">
+        Download YOLO labels
+      </a>
+    </aside>
+  </div>
+</section>
+
+
+<section class="assistant-workspace" id="assistant-chat">
+  <div class="chat-app">
+
+    <div class="chat-history-toolbar">
+      <div class="chat-history-heading">
+        <strong>Conversation History</strong>
+        <span>Saved to your account</span>
+      </div>
+      <div class="chat-history-actions">
+        <button type="button" id="assistantNewChat">+ New Chat</button>
+        <button type="button" id="assistantClearHistory">Clear History</button>
+      </div>
+    </div>
+
+    <div id="assistantHistoryList" class="chat-history-list"
+         aria-label="Saved conversations">
+      <p class="chat-history-empty">Loading conversations...</p>
+    </div>
+
+
+    <header class="chat-header">
+      <div class="chat-brand">
+        <div class="chat-brand-icon">✦</div>
+        <div>
+          <h2>INDUSTRIA AI</h2>
+          <p>Your Industrial Intelligence Assistant</p>
+        </div>
+      </div>
+      <div class="chat-online"><span></span> Online</div>
+    </header>
+
+    <div class="chat-context">
+      <span>DATA CONTEXT</span>
+      <select id="assistantDataset" aria-label="Choose industrial dataset">
+        <option value="">General conversation · No dataset</option>
+      </select>
+    </div>
+
+    <div class="chat-conversation" id="assistantMessages" aria-live="polite">
+      <div class="assistant-message assistant-bot">
+        <strong>✦ INDUSTRIA AI</strong>
+        <p>Hello! I'm your industrial intelligence assistant. Ask me anything about industrial data, electrical engineering, sensor readings, quality analysis or your projects. You can also select a dataset when you need data-specific analysis.</p>
+      </div>
+    </div>
+
+    <div class="chat-starters" id="assistantStarters">
+      <button type="button" data-prompt="Explain how a transformer works in simple terms.">⚡ Transformer basics</button>
+      <button type="button" data-prompt="How can I identify anomalies in industrial sensor data?">📊 Sensor anomalies</button>
+      <button type="button" data-prompt="How can I improve the quality of my uploaded dataset?">🔍 Data quality</button>
+      <button type="button" data-prompt="Suggest practical AI applications in electrical power systems.">💡 AI in power systems</button>
+    </div>
+
+    <form id="assistantForm" class="assistant-compose">
+      <textarea id="assistantInput" rows="1" maxlength="2000"
+        placeholder="Message INDUSTRIA AI..." required></textarea>
+      <button id="assistantSend" type="submit" aria-label="Send message">↑</button>
+    </form>
+
+    <p class="chat-disclaimer">INDUSTRIA AI can make mistakes. Verify critical engineering decisions.</p>
+  </div>
+</section>
+
+<section class="section grid-sections">
+  <article class="feature-card" id="annotation-feature"><div class="feature-icon">✳</div><h3>Annotation Studio</h3><p>Prepare image, video and sensor-data annotation workflows.</p><a href="#annotation-studio">Explore studio →</a></article>
+  <article class="feature-card" id="datasets"><div class="feature-icon">▤</div><h3>Dataset management</h3><p>Organize source data, versions and structured exports.</p><a href="#dataset-manager">Explore datasets →</a></article>
+  <article class="feature-card" id="quality"><div class="feature-icon">◈</div><h3>Quality assurance</h3><p>Validate annotations and manage human review.</p><a href="#projects">Explore quality →</a></article>
+  <article class="feature-card" id="assistant-feature"><div class="feature-icon">✧</div><h3>AI Assistant</h3><p>Prepare AI-assisted annotation suggestions with human approval.</p><a href="#projects">Explore AI tools →</a></article>
+</section>
+<footer>INDUSTRIA AI <span>•</span> From Industrial Data to Trusted AI.</footer>
+</div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/js/workspace-navigation.js?v=1"></script>
+<script src="/js/app.js?v=industrial-intelligence-20261114"></script>
+</body>
+</html>
+
+
+

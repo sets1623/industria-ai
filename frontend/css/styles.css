@@ -1,0 +1,3308 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #020515;
+  --blue: #168bff;
+  --cyan: #55d5ff;
+  --ice: #b8edff;
+  --white: #f4faff;
+  --muted: #9bbce0;
+  --glass: rgba(9, 30, 75, .58);
+  --border: rgba(80, 183, 255, .35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--white);
+  font-family: Inter, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 70% 25%, #075bce88, transparent 35%),
+    radial-gradient(ellipse at 85% 65%, #006dbd55, transparent 32%),
+    radial-gradient(ellipse at 25% 80%, #172eaa66, transparent 40%),
+    radial-gradient(ellipse at 50% 5%, #064b9c66, transparent 40%),
+    linear-gradient(140deg, #020515, #071638, #020515);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* GALAXY STAR FIELD */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, #76d9ff, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 250px, #80bfff, transparent),
+    radial-gradient(1px 1px at 400px 100px, white, transparent),
+    radial-gradient(2px 2px at 500px 300px, #55d5ff, transparent);
+  background-size: 550px 350px;
+  animation: stars 60s linear infinite;
+  opacity: .9;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 70% 30%, #168bff25, transparent 35%),
+    radial-gradient(ellipse at 30% 80%, #354cff22, transparent 40%);
+  animation: nebula 8s ease-in-out infinite alternate;
+}
+
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-350px); }
+}
+
+@keyframes nebula {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes glowing {
+  0%, 100% { box-shadow: 0 0 15px #168bff44; }
+  50% { box-shadow: 0 0 35px #36b5ff88; }
+}
+
+/* APPLICATION */
+
+.app {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 255px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 17px;
+  background: rgba(2, 8, 28, .88);
+  backdrop-filter: blur(25px);
+  border-right: 1px solid var(--border);
+  box-shadow: 8px 0 40px #006bff20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: white;
+  font-size: 24px;
+  background: linear-gradient(135deg, #8ceaff, #168bff, #2836c7);
+  box-shadow: 0 0 30px #168bff99;
+  animation: glowing 4s infinite;
+}
+
+.brand small {
+  display: block;
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.workspace {
+  margin: 34px 0 28px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ice);
+  font-size: 11px;
+  background: linear-gradient(120deg, #103d8055, #061b4566);
+  box-shadow: inset 0 0 20px #168bff22;
+}
+
+.dot, .system-status i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 13px var(--cyan);
+  margin-right: 8px;
+}
+
+.nav-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #70a9df;
+  margin: 17px 9px 10px;
+}
+
+nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #a9c8ed;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.nav-item span {
+  width: 20px;
+  text-align: center;
+  color: #75d4ff;
+  font-size: 18px;
+  text-shadow: 0 0 12px #168bff;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: white;
+  background: linear-gradient(100deg, #1268cc77, #102d6855);
+  border-color: #55baff66;
+  box-shadow: 0 0 25px #168bff22;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 5px 0;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #55d5ff, #1644c7);
+  box-shadow: 0 0 20px #168bff77;
+}
+
+.profile strong,
+.profile small {
+  display: block;
+  font-size: 10px;
+}
+
+.profile small {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  position: relative;
+  z-index: 1;
+  margin-left: 255px;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 38px;
+  background: #06152dcc;
+  backdrop-filter: blur(25px);
+  border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: #c8eaff;
+}
+
+.breadcrumb span {
+  color: var(--cyan);
+  margin: 0 9px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.system-status {
+  font-size: 10px;
+  color: var(--ice);
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #103a7455;
+  color: var(--ice);
+}
+
+.content {
+  max-width: 1550px;
+  margin: auto;
+  padding: 38px 40px;
+}
+
+/* GALAXY HERO */
+
+.welcome {
+  min-height: 235px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+  padding: 30px;
+  border: 1px solid #5ac8ff66;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 82% 48%, #31baff77, transparent 13%),
+    radial-gradient(ellipse at 85% 50%, #086cff88, transparent 36%),
+    radial-gradient(ellipse at 50% 100%, #103bb977, transparent 60%),
+    linear-gradient(110deg, #061633ee, #092c61bb);
+  box-shadow: 0 0 45px #168bff22, inset 0 0 55px #168bff18;
+}
+
+.welcome::after {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  right: 12%;
+  top: 12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    white 0%,
+    #b5efff 5%,
+    #50c9ff 15%,
+    #147dff 32%,
+    #123caa 55%,
+    transparent 72%
+  );
+  filter: drop-shadow(0 0 35px #168bff);
+  opacity: .8;
+  animation: floating 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.welcome > div,
+.welcome > button {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: #83dcff;
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(27px, 3.5vw, 43px);
+  letter-spacing: -1.5px;
+  margin: 12px 0;
+  background: linear-gradient(100deg, white, #b1eaff, #65aaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 15px #3c9cff55);
+}
+
+.welcome p:last-child,
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* BUTTONS */
+
+.primary-button,
+.outline-button {
+  border-radius: 10px;
+  padding: 13px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.primary-button {
+  color: white;
+  border: 1px solid #91e4ff;
+  background: linear-gradient(115deg, #39baff, #1268ed 58%, #3039cf);
+  box-shadow: 0 0 20px #168bff66, inset 0 1px #ffffff66;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 35px #36b5ffaa;
+}
+
+.outline-button {
+  color: #b9e5ff;
+  border: 1px solid var(--border);
+  background: #103c7855;
+}
+
+.outline-button:hover {
+  background: #1765b977;
+  box-shadow: 0 0 25px #168bff44;
+}
+
+/* GLASS STAT CARDS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.stat-card,
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(15,58,117,.72), rgba(4,17,45,.78));
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 15px 40px #00000022, inset 0 1px #a7e2ff15;
+  transition: .35s;
+}
+
+.stat-card::before,
+.feature-card::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: -90px;
+  right: -60px;
+  border-radius: 50%;
+  background: #188bff;
+  filter: blur(55px);
+  opacity: .4;
+  pointer-events: none;
+}
+
+.stat-card {
+  min-height: 135px;
+  padding: 20px;
+}
+
+.stat-card:hover,
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: #7bd7ff;
+  box-shadow: 0 0 32px #168bff44;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  color: #c2e4ff;
+  font-size: 11px;
+}
+
+.stat-top b {
+  color: #80dcff;
+  font-size: 20px;
+  text-shadow: 0 0 15px #168bff;
+}
+
+.stat-card strong {
+  display: block;
+  margin: 14px 0 4px;
+  font-size: 30px;
+  color: white;
+  text-shadow: 0 0 20px #168bff66;
+}
+
+.stat-card small {
+  color: #91bce6;
+  font-size: 9px;
+}
+
+/* PROJECT AREA */
+
+.section {
+  margin-top: 40px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.section-heading p {
+  margin: 0;
+  font-size: 10px;
+}
+
+.empty-state {
+  min-height: 270px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  border: 1px solid #4ebcff66;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at center, #1266d744, transparent 55%),
+    linear-gradient(130deg, #061b40dd, #0b2a58bb);
+  box-shadow: inset 0 0 50px #168bff22, 0 0 35px #168bff15;
+}
+
+.empty-icon,
+.feature-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: #b8eaff;
+  font-size: 23px;
+  background: linear-gradient(140deg, #2169b5, #102c75);
+  border: 1px solid #6ccfff88;
+  box-shadow: 0 0 27px #168bff77;
+}
+
+.empty-icon {
+  animation: floating 4s ease-in-out infinite;
+}
+
+.empty-state h3 {
+  font-size: 15px;
+  margin: 17px 0 6px;
+}
+
+.empty-state p {
+  max-width: 430px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* FEATURE MODULES */
+
+.grid-sections {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.feature-card {
+  min-height: 185px;
+  padding: 20px;
+}
+
+.feature-card h3 {
+  font-size: 12px;
+  margin: 16px 0 8px;
+}
+
+.feature-card p {
+  min-height: 48px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.feature-card a {
+  color: #86d6ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.feature-card a:hover {
+  color: white;
+  text-shadow: 0 0 15px #36b5ff;
+}
+
+footer {
+  padding: 40px 0 16px;
+  color: #709bc7;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+footer span {
+  color: #6dd5ff;
+  margin: 0 7px;
+}
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  bottom: 25px;
+  right: 25px;
+  padding: 14px 19px;
+  color: white;
+  background: #0c3d7b;
+  border: 1px solid #75d5ff;
+  border-radius: 11px;
+  box-shadow: 0 0 30px #168bff55;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .25s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .grid-sections { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    width: 65px;
+    padding: 20px 9px;
+  }
+
+  .brand { justify-content: center; }
+
+  .brand > span:last-child,
+  .workspace,
+  .nav-label { display: none; }
+
+  .nav-item {
+    justify-content: center;
+    padding: 13px 4px;
+    font-size: 0;
+  }
+
+  .nav-item span { font-size: 18px; }
+  .profile { justify-content: center; }
+  .profile > div:last-child { display: none; }
+  .main { margin-left: 65px; }
+  .topbar { padding: 0 15px; }
+  .content { padding: 25px 16px; }
+  .welcome { align-items: flex-start; flex-direction: column; }
+  .welcome::after { right: -70px; opacity: .35; }
+  .grid-sections { grid-template-columns: 1fr; }
+  .stats { gap: 9px; }
+  .stat-card { padding: 13px; }
+  .system-status { display: none; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* INDUSTRIA AI - Project Management */
+.project-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(2, 8, 30, .82);
+  backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.project-modal.open { display: flex; }
+.project-form {
+  position: relative;
+  width: min(100%, 480px);
+  padding: 34px;
+  border: 1px solid rgba(75, 160, 255, .55);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #101d45, #07112d);
+  box-shadow: 0 0 45px rgba(30, 120, 255, .25);
+  color: #fff;
+}
+.project-form h2 { margin: 8px 0; }
+.modal-description { color: #a9c5ee; margin-bottom: 22px; }
+.project-form label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #c6dcff;
+  font-size: 13px;
+}
+.project-form input,
+.project-form select,
+.project-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(100, 160, 255, .35);
+  border-radius: 10px;
+  background: #081735;
+  color: white;
+  font: inherit;
+}
+.project-form textarea { min-height: 90px; resize: vertical; }
+.project-form input:focus,
+.project-form select:focus,
+.project-form textarea:focus {
+  outline: 2px solid #398dff;
+}
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  border: 0;
+  background: transparent;
+  color: #bcd8ff;
+  font-size: 28px;
+  cursor: pointer;
+}
+.modal-submit { width: 100%; margin-top: 22px; }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.project-card {
+  padding: 22px;
+  border: 1px solid rgba(85, 153, 255, .3);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(22, 48, 100, .85), rgba(7, 19, 49, .94));
+  color: #edf5ff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .16);
+}
+.project-card-top { display: flex; justify-content: space-between; align-items: center; }
+.project-symbol { color: #70b5ff; font-size: 25px; }
+.project-card h3 { margin: 16px 0 8px; }
+.project-card p { color: #a9c5e9; line-height: 1.5; overflow-wrap: anywhere; }
+.project-card small { color: #7ea8df; }
+.industry-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: #a9d4ff;
+  background: rgba(42, 119, 230, .2);
+  font-size: 12px;
+}
+.delete-project {
+  border: 0;
+  background: transparent;
+  color: #a9c5ee;
+  font-size: 23px;
+  cursor: pointer;
+}
+.delete-project:hover { color: #fff; }
+.empty-state[hidden] { display: none !important; }
+.toast.show { display: block; }
+@media (max-width: 600px) {
+  .project-form { padding: 25px 19px; }
+}
+
+
+/* INDUSTRIA AI - Dataset Management */
+.dataset-upload {
+  display: grid;
+  gap: 11px;
+  max-width: 650px;
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid rgba(85, 153, 255, .35);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(22, 48, 100, .65), rgba(7, 19, 49, .85));
+}
+.dataset-upload label { color: #c6dcff; font-size: 13px; }
+.dataset-upload input,
+.dataset-upload select,
+.dataset-upload textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid rgba(100, 160, 255, .35);
+  border-radius: 10px;
+  background: #081735;
+  color: white;
+  font: inherit;
+}
+.dataset-upload textarea { min-height: 75px; }
+.dataset-upload small { color: #9bb9df; }
+.dataset-upload button { margin-top: 10px; }
+.dataset-list { display: grid; gap: 12px; }
+.dataset-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid rgba(85, 153, 255, .3);
+  border-radius: 14px;
+  background: rgba(10, 28, 65, .8);
+  color: #edf5ff;
+}
+.dataset-card h3 { margin: 0 0 7px; }
+.dataset-card p, .dataset-card small { color: #a9c5e9; }
+.dataset-actions { display: flex; gap: 12px; align-items: center; }
+.dataset-actions a, .dataset-actions button {
+  color: #91c5ff;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dataset-actions a:hover, .dataset-actions button:hover { color: white; }
+@media (max-width: 600px) {
+  .dataset-card { align-items: flex-start; flex-direction: column; }
+}
+
+
+/* INDUSTRIA AI - Image Annotation Studio */
+.annotation-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 20px;
+  margin: 20px 0;
+  border: 1px solid rgba(85, 153, 255, .35);
+  border-radius: 17px;
+  background: rgba(9, 26, 62, .8);
+}
+.annotation-controls label {
+  display: block;
+  margin-bottom: 8px;
+  color: #bcd7ff;
+  font-size: 13px;
+}
+.annotation-controls input,
+.annotation-controls select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  color: #fff;
+  background: #081735;
+  border: 1px solid rgba(100, 160, 255, .4);
+  border-radius: 9px;
+}
+.annotation-controls button { align-self: end; }
+.annotation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+}
+.annotation-canvas-panel,
+.annotation-sidebar {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(85, 153, 255, .3);
+  border-radius: 16px;
+  background: rgba(7, 20, 49, .88);
+  color: #eaf4ff;
+}
+.annotation-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #a9c9f5;
+}
+.annotation-canvas-wrap {
+  position: relative;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(95, 157, 255, .25);
+  border-radius: 12px;
+  background: #030b1d;
+}
+#annotationCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 650px;
+  object-fit: contain;
+  touch-action: none;
+  cursor: crosshair;
+}
+#annotationCanvasEmpty {
+  padding: 25px;
+  text-align: center;
+  color: #a9c9f5;
+}
+#annotationCanvasEmpty[hidden] { display: none; }
+#annotationCanvasEmpty span {
+  color: #65baff;
+  font-size: 40px;
+}
+.annotation-help {
+  color: #93b5df;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.annotation-sidebar h3 { margin-top: 4px; }
+.annotation-sidebar > p { color: #93b5df; font-size: 13px; }
+.annotation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(100, 160, 255, .18);
+}
+.annotation-item strong { display: block; }
+.annotation-item small { color: #93b5df; }
+.annotation-item button {
+  border: 0;
+  background: transparent;
+  color: #8dc7ff;
+  font-size: 22px;
+  cursor: pointer;
+} 
+.annotation-sidebar #exportYolo { width: 100%; margin-top: 18px; }
+.annotation-sidebar a { display: none; }
+@media (max-width: 850px) {
+  .annotation-controls { grid-template-columns: 1fr; }
+  .annotation-layout { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================
+   INDUSTRIA AI - SMART DATASET ANALYSIS V2
+   Responsive layout and horizontal table scrolling
+   ========================================================== */
+
+.dataset-analysis {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 24px 0;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(85, 153, 255, .35);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(12, 31, 72, .94),
+    rgba(4, 13, 35, .97)
+  );
+  color: #edf5ff;
+}
+
+.dataset-analysis[hidden] {
+  display: none;
+}
+
+.dataset-analysis h3 {
+  margin: 26px 0 14px;
+  color: #c9e2ff;
+}
+
+#analysisNotice {
+  color: #9bbce8;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.analysis-overview {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(145px, 1fr)
+  );
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  margin: 18px 0;
+}
+
+.analysis-card {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid rgba(75, 155, 255, .3);
+  border-radius: 13px;
+  background: rgba(17, 49, 103, .58);
+  overflow-wrap: anywhere;
+}
+
+.analysis-card strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #69baff;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.analysis-card span,
+.analysis-card small {
+  display: block;
+  color: #b5d2f5;
+  line-height: 1.5;
+}
+
+.analysis-card small {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* Wide industrial datasets remain fully accessible */
+.analysis-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 520px;
+  margin: 14px 0 24px;
+  border: 1px solid rgba(85, 153, 255, .3);
+  border-radius: 12px;
+  background: rgba(3, 12, 32, .75);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #3989e8 #081735;
+}
+
+.analysis-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #e8f3ff;
+  font-size: 13px;
+}
+
+.analysis-table th,
+.analysis-table td {
+  min-width: 105px;
+  max-width: 260px;
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(100, 160, 255, .15);
+  border-right: 1px solid rgba(100, 160, 255, .1);
+  white-space: nowrap;
+}
+
+.analysis-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #102b5a;
+  color: #8ecbff;
+  font-weight: 700;
+}
+
+.analysis-table tbody tr:hover {
+  background: rgba(47, 117, 204, .15);
+}
+
+.analysis-table td:last-child,
+.analysis-table th:last-child {
+  border-right: 0;
+}
+
+.analysis-recommendations {
+  display: grid;
+  gap: 12px;
+  padding-left: 22px;
+  color: #c6dcfa;
+  line-height: 1.7;
+}
+
+.analysis-recommendations li {
+  padding: 12px 14px;
+  border-left: 3px solid #48a7ff;
+  border-radius: 7px;
+  background: rgba(16, 49, 99, .48);
+  overflow-wrap: anywhere;
+}
+
+.dataset-analysis,
+.dataset-analysis * {
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+  .dataset-analysis {
+    padding: 14px;
+  }
+
+  .analysis-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .analysis-card {
+    padding: 13px;
+  }
+
+  .analysis-card strong {
+    font-size: 21px;
+  }
+
+  .analysis-table {
+    font-size: 12px;
+  }
+
+  .analysis-table th,
+  .analysis-table td {
+    padding: 10px;
+  }
+}
+
+
+
+/* AUTHENTICATION SCREEN */
+[hidden] {
+  display: none !important;
+}
+
+.auth-screen {
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 28px 18px;
+}
+
+.auth-card {
+  width: min(100%, 440px);
+  padding: 38px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(8, 28, 70, .91), rgba(2, 10, 32, .94));
+  box-shadow: 0 0 65px #087bff30, inset 0 0 35px #168bff0b;
+  backdrop-filter: blur(22px);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 38px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.auth-brand small {
+  display: block;
+  margin-top: 4px;
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.auth-card h1 {
+  margin: 8px 0;
+  font-size: 29px;
+}
+
+.auth-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.auth-card form label {
+  display: block;
+  margin: 17px 0 8px;
+  color: var(--ice);
+  font-size: 12px;
+}
+
+.auth-card form input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  color: white;
+  background: rgba(1, 9, 29, .75);
+}
+
+.auth-card form input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 15px #168bff30;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.auth-message {
+  min-height: 20px;
+  color: var(--cyan);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.auth-message.error {
+  color: #ff9caa;
+}
+
+.auth-switch {
+  margin-top: 18px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.auth-switch button {
+  border: 0;
+  background: none;
+  color: var(--cyan);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.auth-logout {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--ice);
+  background: rgba(8, 35, 78, .65);
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 26px 21px;
+  }
+}
+
+/* ==========================================================
+   INDUSTRIAL INTELLIGENCE PANEL
+   ========================================================== */
+
+.industrial-intelligence {
+  margin-top: 38px;
+  padding: 22px;
+  border: 1px solid rgba(85, 183, 255, .35);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at top right, rgba(22,139,255,.15), transparent 48%),
+    linear-gradient(145deg, rgba(9,30,75,.72), rgba(3,12,35,.85));
+  box-shadow: 0 0 35px rgba(22,139,255,.10),
+              inset 0 1px rgba(180,225,255,.08);
+}
+
+.industrial-config {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.industrial-config > div {
+  min-width: 0;
+}
+
+.industrial-config label {
+  display: block;
+  margin-bottom: 8px;
+  color: #b9ddff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.industrial-config input,
+.industrial-config textarea {
+  width: 100%;
+  padding: 12px;
+  color: #eaf6ff;
+  background: rgba(2,12,35,.85);
+  border: 1px solid rgba(90,170,255,.35);
+  border-radius: 9px;
+  outline: none;
+}
+
+.industrial-config input:focus,
+.industrial-config textarea:focus {
+  border-color: #55caff;
+  box-shadow: 0 0 14px rgba(45,160,255,.2);
+}
+
+.industrial-config textarea {
+  resize: vertical;
+  font-family: monospace;
+  line-height: 1.6;
+}
+
+.industrial-config small {
+  display: block;
+  margin-top: 7px;
+  color: #91b6dc;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.industrial-config-wide {
+  grid-column: 1 / -1;
+}
+
+#runIndustrialIntelligence {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+#industrialStatus {
+  padding: 12px 15px;
+  color: #a9d9ff;
+  background: rgba(15,65,125,.25);
+  border-left: 3px solid #42baff;
+  border-radius: 7px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.industrial-alert-high {
+  color: #ff9999;
+}
+
+.industrial-alert-medium {
+  color: #ffd27c;
+}
+
+.industrial-alert-low {
+  color: #9ee6c1;
+}
+
+@media (max-width: 600px) {
+  .industrial-intelligence {
+    padding: 14px;
+  }
+
+  .industrial-config {
+    grid-template-columns: 1fr;
+  }
+
+  .industrial-config-wide,
+  #runIndustrialIntelligence {
+    grid-column: 1;
+  }
+}
+
+
+/* ==========================================================
+   INDUSTRIA AI — INDUSTRIAL INTELLIGENCE UI REFINEMENT
+   ========================================================== */
+
+.industrial-intelligence {
+  width: 100%;
+  margin-top: 34px;
+  padding: 28px;
+  border: 1px solid rgba(83, 169, 255, .28);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(24, 135, 255, .13), transparent 42%),
+    linear-gradient(145deg, rgba(10, 27, 62, .96), rgba(4, 13, 34, .97));
+  box-shadow:
+    0 16px 45px rgba(0, 0, 0, .22),
+    inset 0 1px rgba(190, 225, 255, .07);
+  box-sizing: border-box;
+}
+
+.industrial-intelligence .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.industrial-intelligence .section-heading h2 {
+  margin: 5px 0 8px;
+  color: #edf7ff;
+  font-size: clamp(22px, 3vw, 29px);
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+
+.industrial-intelligence .section-heading p:not(.eyebrow) {
+  max-width: 650px;
+  margin: 0;
+  color: #9db8d8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Configuration panel */
+.industrial-config {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+  margin: 24px 0;
+  padding: 24px;
+  border: 1px solid rgba(104, 169, 255, .19);
+  border-radius: 16px;
+  background: rgba(7, 22, 49, .72);
+}
+
+.industrial-config > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+
+.industrial-config label {
+  margin: 0;
+  color: #d7eaff;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .1px;
+}
+
+.industrial-config input,
+.industrial-config textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  border: 1px solid rgba(106, 165, 231, .3);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(3, 12, 30, .92);
+  color: #f0f7ff;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.industrial-config input::placeholder,
+.industrial-config textarea::placeholder {
+  color: #6885a8;
+}
+
+.industrial-config input:focus,
+.industrial-config textarea:focus {
+  border-color: #4bbcff;
+  box-shadow: 0 0 0 3px rgba(54, 164, 255, .12);
+}
+
+.industrial-config textarea {
+  min-height: 160px;
+  resize: vertical;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.industrial-config small {
+  margin-top: 1px;
+  color: #829fbe;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.industrial-config-wide {
+  grid-column: 1 / -1;
+}
+
+/* Main action button */
+#runIndustrialIntelligence {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 25px;
+  border: 1px solid rgba(118, 210, 255, .5);
+  border-radius: 10px;
+  background: linear-gradient(110deg, #087ee9, #16a9ee);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .2px;
+  cursor: pointer;
+  box-shadow: 0 7px 22px rgba(0, 130, 255, .2);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+#runIndustrialIntelligence:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 10px 28px rgba(0, 145, 255, .32);
+}
+
+#runIndustrialIntelligence:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+/* Validation status */
+#industrialStatus {
+  margin: 20px 0;
+  padding: 15px 18px;
+  border: 1px solid rgba(67, 167, 255, .2);
+  border-left: 4px solid #38aaff;
+  border-radius: 10px;
+  background: rgba(16, 69, 125, .18);
+  color: #c4e4ff;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Section headings */
+.industrial-intelligence h3 {
+  margin: 30px 0 13px;
+  color: #dceeff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .1px;
+}
+
+/* Summary cards */
+#industrialOverview,
+#industrialCategories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 14px;
+  margin: 16px 0 24px;
+}
+
+#industrialOverview .analysis-card,
+#industrialCategories .analysis-card {
+  padding: 19px;
+  border: 1px solid rgba(82, 161, 255, .22);
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(24, 61, 111, .52), rgba(8, 27, 58, .72));
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+#industrialOverview .analysis-card:hover,
+#industrialCategories .analysis-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(78, 185, 255, .5);
+}
+
+#industrialOverview .analysis-card strong,
+#industrialCategories .analysis-card strong {
+  color: #67c5ff;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+#industrialOverview .analysis-card span,
+#industrialCategories .analysis-card span {
+  margin-top: 6px;
+  color: #bad5f2;
+  font-size: 12px;
+}
+
+/* Tables */
+.industrial-intelligence .analysis-table-wrap {
+  margin: 14px 0 25px;
+  border: 1px solid rgba(94, 155, 225, .24);
+  border-radius: 13px;
+  background: rgba(3, 12, 29, .75);
+  overflow: auto;
+}
+
+.industrial-intelligence .analysis-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #dcecff;
+  font-size: 12px;
+}
+
+.industrial-intelligence .analysis-table th {
+  padding: 15px 16px;
+  background: #102d57;
+  color: #a8d8ff;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .35px;
+  text-transform: uppercase;
+}
+
+.industrial-intelligence .analysis-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(107, 160, 220, .11);
+  color: #c7dbf1;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+.industrial-intelligence .analysis-table tbody tr:hover {
+  background: rgba(44, 121, 205, .12);
+}
+
+.industrial-intelligence .analysis-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Alert severity */
+.industrial-intelligence .industrial-alert-high {
+  color: #ff8f9b;
+  font-weight: 750;
+}
+
+.industrial-intelligence .industrial-alert-medium {
+  color: #ffd27e;
+  font-weight: 700;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  .industrial-intelligence {
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .industrial-config {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 17px;
+  }
+
+  .industrial-config-wide,
+  #runIndustrialIntelligence {
+    grid-column: 1;
+  }
+
+  #runIndustrialIntelligence {
+    width: 100%;
+  }
+
+  #industrialOverview,
+  #industrialCategories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  #industrialOverview .analysis-card,
+  #industrialCategories .analysis-card {
+    padding: 14px;
+  }
+
+  .industrial-intelligence .section-heading h2 {
+    font-size: 22px;
+  }
+}
+
+
+/* ==========================================================
+   INDUSTRIA AI — INDUSTRIAL INTELLIGENCE PREMIUM UI
+   ========================================================== */
+
+#industrialIntelligence {
+  position: relative;
+  margin: 34px 0;
+  padding: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(76, 169, 255, 0.28);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(30, 130, 255, .16), transparent 34%),
+    linear-gradient(145deg, #0b1938 0%, #07132c 55%, #081a38 100%);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .22),
+              inset 0 1px 0 rgba(180, 220, 255, .08);
+}
+
+#industrialIntelligence h2 {
+  color: #f1f7ff;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -.6px;
+  margin: 5px 0 8px;
+}
+
+#industrialIntelligence p {
+  color: #a9c4e5;
+  line-height: 1.65;
+}
+
+#industrialIntelligence .eyebrow {
+  color: #65c5ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* Form layout */
+#industrialIntelligence .industrial-config {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 26px 0;
+}
+
+#industrialIntelligence .industrial-config > div {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(105, 170, 255, .16);
+  border-radius: 13px;
+  background: rgba(14, 35, 70, .55);
+}
+
+#industrialIntelligence label {
+  display: block;
+  margin: 0 0 9px;
+  color: #c8def8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+#industrialIntelligence input,
+#industrialIntelligence textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(102, 174, 255, .28);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(3, 13, 34, .88);
+  color: #f0f7ff;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#industrialIntelligence input {
+  min-height: 44px;
+}
+
+#industrialIntelligence textarea {
+  min-height: 145px;
+  resize: vertical;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#industrialIntelligence input:focus,
+#industrialIntelligence textarea:focus {
+  border-color: #42baff;
+  box-shadow: 0 0 0 3px rgba(45, 160, 255, .12),
+              0 0 18px rgba(45, 160, 255, .12);
+}
+
+#industrialIntelligence small {
+  display: block;
+  margin-top: 9px;
+  color: #91afd2;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#industrialIntelligence .industrial-config-wide {
+  grid-column: 1 / -1;
+}
+
+/* Individual field fallback */
+#industrialTimestamp,
+#industrialFlatline,
+#industrialSpike,
+#industrialLimits,
+#industrialTargets {
+  box-sizing: border-box;
+}
+
+/* Run button */
+#runIndustrialIntelligence {
+  min-height: 48px;
+  padding: 0 25px;
+  border: 1px solid rgba(130, 210, 255, .55);
+  border-radius: 11px;
+  background: linear-gradient(110deg, #24b8ff, #3158ef);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  box-shadow: 0 8px 24px rgba(30, 125, 255, .25);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#runIndustrialIntelligence:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(30, 145, 255, .38);
+}
+
+#runIndustrialIntelligence:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+
+/* Validation status */
+#industrialStatus {
+  margin-top: 22px;
+  padding: 15px 18px;
+  border: 1px solid rgba(65, 205, 160, .25);
+  border-left: 4px solid #37d6a0;
+  border-radius: 11px;
+  background: rgba(18, 112, 92, .13);
+  color: #a9f3d5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Results sections */
+#industrialOverview,
+#industrialSensors,
+#industrialCategories,
+#industrialAlerts {
+  margin-top: 22px;
+}
+
+#industrialIntelligence .analysis-card {
+  border: 1px solid rgba(100, 175, 255, .2);
+  border-radius: 13px;
+  background: rgba(12, 34, 69, .7);
+  box-shadow: inset 0 1px rgba(255,255,255,.035);
+}
+
+#industrialIntelligence table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+#industrialIntelligence th {
+  padding: 13px;
+  background: rgba(30, 91, 155, .35);
+  color: #bfe2ff;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: .6px;
+}
+
+#industrialIntelligence td {
+  padding: 12px 13px;
+  border-bottom: 1px solid rgba(120, 170, 230, .12);
+  color: #d5e6fa;
+  font-size: 12px;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  #industrialIntelligence {
+    padding: 19px;
+    border-radius: 15px;
+  }
+
+  #industrialIntelligence .industrial-config {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  #industrialIntelligence .industrial-config-wide {
+    grid-column: 1;
+  }
+
+  #runIndustrialIntelligence {
+    width: 100%;
+  }
+
+  #industrialIntelligence table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+
+/* Dataset quality report actions */
+.analysis-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.analysis-actions button {
+  min-height: 42px;
+}
+
+.analysis-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .analysis-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+
+/* INDUSTRIA AI — Assistant workspace */
+.assistant-workspace {
+  scroll-margin-top: 28px;
+}
+.assistant-status {
+  color: #80eac1;
+  font-size: 11px;
+}
+.assistant-shell {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(15,58,117,.72), rgba(4,17,45,.88));
+  box-shadow: 0 15px 40px #0005, inset 0 1px #a7e2ff15;
+  backdrop-filter: blur(20px);
+}
+.assistant-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(120,170,230,.16);
+}
+.assistant-toolbar label {
+  color: var(--muted);
+  font-size: 11px;
+}
+.assistant-toolbar select {
+  min-width: 220px;
+  max-width: 100%;
+  padding: 10px;
+  color: var(--white);
+  background: #071a3c;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.assistant-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 220px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding: 20px 2px;
+}
+.assistant-message {
+  max-width: 85%;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: rgba(5,25,58,.8);
+}
+.assistant-message strong {
+  color: #83dcff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.assistant-message p {
+  margin: 7px 0 0;
+  color: #e0efff;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.assistant-user {
+  align-self: flex-end;
+  border-color: rgba(85,213,255,.5);
+  background: rgba(22,104,190,.24);
+}
+.assistant-bot {
+  align-self: flex-start;
+}
+.assistant-compose {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+.assistant-compose textarea {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+  padding: 13px;
+  color: var(--white);
+  background: rgba(2,12,35,.8);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 12px;
+}
+.assistant-compose button {
+  align-self: flex-end;
+  cursor: pointer;
+}
+.assistant-compose button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+.assistant-note {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .assistant-shell { padding: 13px; }
+  .assistant-compose { flex-direction: column; }
+  .assistant-compose button { width: 100%; }
+  .assistant-message { max-width: 96%; }
+}
+
+
+/* INDUSTRIA AI — Assistant visual upgrade */
+.assistant-workspace {
+  position: relative;
+  margin: 32px 0;
+  padding: 30px;
+  border: 1px solid rgba(85, 190, 255, .38);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(12, 48, 103, .88), rgba(4, 14, 43, .94));
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .25), inset 0 1px rgba(255,255,255,.06);
+}
+
+.assistant-workspace h2,
+.assistant-workspace h3 {
+  color: #f4faff;
+}
+
+.assistant-workspace p {
+  color: #a9c8eb;
+  line-height: 1.65;
+}
+
+.assistant-workspace label {
+  display: block;
+  margin: 20px 0 9px;
+  color: #c9e6ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#assistantDataset {
+  width: 100%;
+  max-width: 420px;
+  min-height: 46px;
+  padding: 11px 14px;
+  color: #eaf6ff;
+  background: #071b3d;
+  border: 1px solid rgba(91, 183, 255, .5);
+  border-radius: 11px;
+  font-size: 14px;
+}
+
+.assistant-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-height: 230px;
+  max-height: 470px;
+  overflow-y: auto;
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid rgba(100, 180, 255, .2);
+  border-radius: 17px;
+  background: rgba(2, 12, 34, .58);
+}
+
+.assistant-messages > * {
+  max-width: 85%;
+  padding: 14px 17px;
+  border-radius: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.assistant-messages .user-message {
+  align-self: flex-end;
+  color: #fff;
+  background: linear-gradient(120deg, #087fdc, #294bd6);
+  border: 1px solid rgba(130, 210, 255, .4);
+}
+
+.assistant-messages .assistant-message,
+.assistant-messages .bot-message {
+  align-self: flex-start;
+  color: #e3f1ff;
+  background: rgba(24, 64, 116, .75);
+  border: 1px solid rgba(100, 180, 255, .25);
+}
+
+.assistant-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.assistant-prompts p {
+  flex-basis: 100%;
+  margin: 0 0 3px;
+  color: #86bde9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.assistant-prompts button {
+  padding: 10px 14px;
+  color: #cceaff;
+  background: rgba(18, 67, 125, .55);
+  border: 1px solid rgba(91, 183, 255, .35);
+  border-radius: 22px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: .2s ease;
+}
+
+.assistant-prompts button:hover {
+  background: rgba(20, 116, 205, .55);
+  border-color: #62c9ff;
+  transform: translateY(-2px);
+}
+
+.assistant-compose {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+#assistantInput {
+  flex: 1;
+  width: 100%;
+  min-height: 76px;
+  padding: 15px 17px;
+  resize: vertical;
+  color: #eff8ff;
+  background: rgba(2, 15, 40, .88);
+  border: 1px solid rgba(91, 183, 255, .45);
+  border-radius: 13px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+#assistantInput:focus,
+#assistantDataset:focus {
+  border-color: #62c9ff;
+  box-shadow: 0 0 0 3px rgba(50, 160, 255, .13);
+}
+
+.assistant-compose button {
+  min-width: 105px;
+  padding: 12px 20px;
+  color: white;
+  background: linear-gradient(120deg, #168bff, #354de0);
+  border: 1px solid #62c9ff;
+  border-radius: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.assistant-compose button:hover {
+  filter: brightness(1.15);
+}
+
+@media (max-width: 700px) {
+  .assistant-workspace {
+    padding: 18px;
+  }
+
+  .assistant-compose {
+    flex-direction: column;
+  }
+
+  .assistant-compose button {
+    min-height: 46px;
+  }
+
+  .assistant-messages > * {
+    max-width: 96%;
+  }
+}
+
+
+/* INDUSTRIA AI — Conversational Chat Interface */
+.assistant-workspace {
+  width: 100%;
+  margin: 25px 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.chat-app {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(103, 177, 255, .2);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(9, 26, 58, .97), rgba(3, 10, 29, .98));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .3);
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 25px;
+  border-bottom: 1px solid rgba(130, 180, 255, .13);
+}
+
+.chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.chat-brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(91, 190, 255, .5);
+  border-radius: 14px;
+  color: #9ee5ff;
+  background: linear-gradient(135deg, #1267c9, #172e78);
+  font-size: 23px;
+}
+
+.chat-brand h2 {
+  margin: 0;
+  color: #f3f8ff;
+  font-size: 16px;
+  letter-spacing: .7px;
+}
+
+.chat-brand p {
+  margin: 4px 0 0;
+  color: #89a9d0;
+  font-size: 11px;
+}
+
+.chat-online {
+  color: #a9c7e8;
+  font-size: 12px;
+}
+
+.chat-online span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #48dfa0;
+  box-shadow: 0 0 10px #48dfa0;
+}
+
+.chat-context {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 25px;
+  border-bottom: 1px solid rgba(130, 180, 255, .1);
+}
+
+.chat-context > span {
+  color: #7599c4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+#assistantDataset {
+  max-width: 330px;
+  padding: 8px 12px;
+  color: #dceeff;
+  background: #10284c;
+  border: 1px solid rgba(91, 183, 255, .3);
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.chat-conversation {
+  flex: 1;
+  min-height: 350px;
+  max-height: 470px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px clamp(16px, 5vw, 55px);
+}
+
+.chat-conversation > .assistant-message {
+  width: fit-content;
+  max-width: min(78%, 680px);
+  padding: 15px 19px;
+  border-radius: 17px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.chat-conversation .assistant-bot {
+  align-self: flex-start;
+  color: #dceaff;
+  background: rgba(23, 51, 91, .72);
+  border: 1px solid rgba(107, 166, 230, .18);
+  border-top-left-radius: 5px;
+}
+
+.chat-conversation .assistant-user {
+  align-self: flex-end;
+  color: white;
+  background: linear-gradient(125deg, #116dcc, #294cba);
+  border: 1px solid rgba(118, 191, 255, .3);
+  border-top-right-radius: 5px;
+}
+
+.chat-conversation .assistant-message strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #8bdcff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.chat-conversation .assistant-user strong {
+  color: #d9edff;
+}
+
+.chat-conversation .assistant-message p {
+  margin: 0;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.chat-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 0 25px 16px;
+}
+
+.chat-starters button {
+  padding: 9px 13px;
+  color: #b9d8f7;
+  background: rgba(20, 53, 94, .55);
+  border: 1px solid rgba(111, 178, 244, .2);
+  border-radius: 20px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.chat-starters button:hover {
+  color: white;
+  background: #124d91;
+  border-color: #4ebcff;
+}
+
+.assistant-compose {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0 22px;
+  padding: 10px 12px 10px 18px;
+  background: rgba(12, 30, 58, .96);
+  border: 1px solid rgba(104, 177, 255, .35);
+  border-radius: 17px;
+  box-shadow: 0 0 24px rgba(15, 115, 225, .08);
+}
+
+#assistantInput {
+  flex: 1;
+  width: 100%;
+  min-height: 42px;
+  max-height: 130px;
+  resize: vertical;
+  padding: 11px 0;
+  color: #f2f8ff;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+#assistantInput::placeholder {
+  color: #7d9bbc;
+}
+
+#assistantSend {
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(135deg, #168bff, #384fe1);
+  border: 0;
+  border-radius: 12px;
+  font-size: 23px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#assistantSend:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.chat-disclaimer {
+  margin: 12px 20px 17px;
+  color: #6885a8;
+  text-align: center;
+  font-size: 10px;
+}
+
+@media (max-width: 650px) {
+  .chat-app {
+    min-height: 620px;
+    border-radius: 15px;
+  }
+
+  .chat-header {
+    padding: 16px;
+  }
+
+  .chat-context {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  #assistantDataset {
+    max-width: 100%;
+    flex: 1;
+  }
+
+  .chat-conversation {
+    padding: 20px 13px;
+  }
+
+  .chat-conversation > .assistant-message {
+    max-width: 92%;
+  }
+
+  .chat-starters {
+    padding: 0 13px 13px;
+  }
+
+  .assistant-compose {
+    margin: 0 12px;
+  }
+}
+
+/* ==========================================
+   INDUSTRIA AI — REFINED GALAXY CHAT THEME
+   ========================================== */
+
+#assistant-chat.assistant-workspace {
+  width: 100%;
+  max-width: 100%;
+  margin: 35px 0;
+  padding: 10px 0 25px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#assistant-chat .chat-app {
+  width: 100%;
+  max-width: 1120px;
+  min-height: 650px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+#assistant-chat .chat-header {
+  min-height: 82px;
+  padding: 15px 5px 20px;
+  border-bottom: 1px solid rgba(151, 194, 255, .16);
+}
+
+#assistant-chat .chat-brand {
+  gap: 14px;
+}
+
+#assistant-chat .chat-brand-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #176dc4, #182d77);
+  border: 1px solid rgba(111, 199, 255, .55);
+  box-shadow: 0 0 22px rgba(30, 137, 255, .17);
+}
+
+#assistant-chat .chat-brand h2 {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: .5px;
+}
+
+#assistant-chat .chat-brand p {
+  font-size: 12px;
+  color: #a8c5e9;
+}
+
+#assistant-chat .chat-context {
+  min-height: 64px;
+  padding: 12px 5px;
+  gap: 15px;
+  border-bottom: 1px solid rgba(151, 194, 255, .11);
+}
+
+#assistant-chat .chat-context > span {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+
+#assistant-chat #assistantDataset {
+  min-width: 210px;
+  min-height: 37px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  color: #e8f4ff;
+  background: rgba(8, 30, 69, .72);
+  border: 1px solid rgba(117, 183, 255, .32);
+  font-family: inherit;
+  outline: none;
+}
+
+#assistant-chat .chat-conversation {
+  width: 100%;
+  min-height: 340px;
+  max-height: 470px;
+  padding: 30px clamp(5px, 5vw, 65px);
+  gap: 23px;
+  background: transparent;
+  border: 0;
+}
+
+#assistant-chat .chat-conversation > .assistant-message {
+  max-width: min(78%, 720px);
+  padding: 16px 20px;
+  border-radius: 17px;
+  line-height: 1.75;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .09);
+}
+
+#assistant-chat .chat-conversation .assistant-bot {
+  background: rgba(13, 39, 83, .70);
+  border: 1px solid rgba(112, 184, 255, .24);
+  border-top-left-radius: 5px;
+}
+
+#assistant-chat .chat-conversation .assistant-user {
+  background: linear-gradient(130deg, rgba(17, 111, 205, .94), rgba(43, 69, 164, .94));
+  border: 1px solid rgba(123, 199, 255, .36);
+  border-top-right-radius: 5px;
+}
+
+#assistant-chat .chat-conversation .assistant-message strong {
+  margin-bottom: 7px;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+#assistant-chat .chat-conversation .assistant-message p {
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+#assistant-chat .chat-starters {
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 5px 20px;
+}
+
+#assistant-chat .chat-starters button {
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 22px;
+  color: #c4e2ff;
+  background: rgba(9, 33, 75, .48);
+  border: 1px solid rgba(112, 183, 255, .28);
+  font-family: inherit;
+  font-size: 11px;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+#assistant-chat .chat-starters button:hover {
+  background: rgba(24, 91, 157, .65);
+  border-color: rgba(105, 207, 255, .7);
+  transform: none;
+}
+
+#assistant-chat .assistant-compose {
+  width: 100%;
+  max-width: 900px;
+  min-height: 66px;
+  margin: 0 auto;
+  padding: 9px 10px 9px 20px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(119, 190, 255, .43);
+  border-radius: 19px;
+  background: rgba(5, 20, 49, .82);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .15),
+              0 0 22px rgba(20, 121, 255, .08);
+}
+
+#assistant-chat #assistantInput {
+  min-height: 42px;
+  max-height: 120px;
+  padding: 11px 0;
+  color: #f2f8ff;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#assistant-chat #assistantInput::placeholder {
+  color: #91add0;
+}
+
+#assistant-chat #assistantSend {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #218ff4, #3459df);
+  box-shadow: 0 3px 12px rgba(24, 116, 255, .2);
+}
+
+#assistant-chat #assistantSend:hover {
+  filter: brightness(1.12);
+}
+
+#assistant-chat .chat-disclaimer {
+  margin: 14px auto 5px;
+  max-width: 900px;
+  color: #8ca9ce;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  #assistant-chat .chat-app {
+    padding: 0 10px;
+    min-height: 600px;
+  }
+
+  #assistant-chat .chat-header {
+    padding: 13px 3px 17px;
+  }
+
+  #assistant-chat .chat-context {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #assistant-chat #assistantDataset {
+    width: 100%;
+  }
+
+  #assistant-chat .chat-conversation {
+    min-height: 300px;
+    padding: 22px 3px;
+  }
+
+  #assistant-chat .chat-conversation > .assistant-message {
+    max-width: 94%;
+  }
+
+  #assistant-chat .chat-starters {
+    justify-content: flex-start;
+    padding: 10px 2px 16px;
+  }
+
+  #assistant-chat .assistant-compose {
+    margin: 0;
+  }
+}
+
+/* ==========================================================
+   INDUSTRIA AI — SAVED ASSISTANT CONVERSATION HISTORY
+   Blue galaxy theme, desktop and mobile layouts
+   ========================================================== */
+
+#assistant-chat .chat-history-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 14px 0 10px;
+  padding: 15px 17px;
+  border: 1px solid rgba(105, 180, 255, .2);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(28, 127, 255, .13), transparent 48%),
+    rgba(7, 24, 55, .58);
+}
+
+#assistant-chat .chat-history-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+#assistant-chat .chat-history-heading strong {
+  color: #eaf5ff;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .35px;
+}
+
+#assistant-chat .chat-history-heading span {
+  color: #829fc4;
+  font-size: 10px;
+}
+
+#assistant-chat .chat-history-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#assistant-chat .chat-history-actions button {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid rgba(104, 181, 255, .32);
+  border-radius: 9px;
+  color: #c9e6ff;
+  background: rgba(17, 62, 119, .48);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+#assistant-chat .chat-history-actions button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(100, 207, 255, .72);
+  background: rgba(24, 101, 177, .62);
+}
+
+#assistant-chat #assistantClearHistory {
+  color: #ffbdc5;
+  border-color: rgba(255, 125, 145, .25);
+  background: rgba(105, 31, 55, .2);
+}
+
+#assistant-chat #assistantClearHistory:hover {
+  border-color: rgba(255, 140, 158, .65);
+  background: rgba(130, 38, 62, .35);
+}
+
+#assistant-chat .chat-history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 9px;
+  width: 100%;
+  max-height: 190px;
+  margin: 0 0 14px;
+  padding: 2px 2px 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #347ec4 rgba(5, 18, 42, .45);
+}
+
+#assistant-chat .chat-history-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 15px 16px;
+  border: 1px dashed rgba(105, 172, 238, .22);
+  border-radius: 11px;
+  color: #819fc4;
+  background: rgba(5, 19, 44, .38);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* The history renderer may use a wrapper or a direct button.
+   These rules style both patterns without affecting other buttons. */
+#assistant-chat .chat-history-list > .chat-history-item,
+#assistant-chat .chat-history-list > div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(102, 166, 235, .19);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(14, 43, 86, .72), rgba(5, 20, 48, .78));
+  transition: border-color .2s ease, background .2s ease;
+}
+
+#assistant-chat .chat-history-list > .chat-history-item:hover,
+#assistant-chat .chat-history-list > div:hover {
+  border-color: rgba(93, 190, 255, .48);
+  background: linear-gradient(145deg, rgba(19, 57, 108, .8), rgba(7, 25, 57, .86));
+}
+
+#assistant-chat .chat-history-list button {
+  max-width: 100%;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#assistant-chat .chat-history-list .chat-history-open,
+#assistant-chat .chat-history-list .chat-history-title,
+#assistant-chat .chat-history-list button[data-action="open"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 3px 8px;
+  overflow: hidden;
+  border: 0;
+  color: #dcecff;
+  background: transparent;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#assistant-chat .chat-history-list .chat-history-open:hover,
+#assistant-chat .chat-history-list .chat-history-title:hover,
+#assistant-chat .chat-history-list button[data-action="open"]:hover {
+  color: #7fd7ff;
+}
+
+#assistant-chat .chat-history-list .chat-history-item-actions,
+#assistant-chat .chat-history-list .history-actions,
+#assistant-chat .chat-history-list .chat-history-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#assistant-chat .chat-history-list .chat-history-item-actions button,
+#assistant-chat .chat-history-list .history-actions button,
+#assistant-chat .chat-history-list .chat-history-controls button,
+#assistant-chat .chat-history-list button[data-action="rename"],
+#assistant-chat .chat-history-list button[data-action="delete"] {
+  min-height: 27px;
+  padding: 5px 8px;
+  border: 1px solid rgba(104, 173, 245, .2);
+  border-radius: 7px;
+  color: #a9cfff;
+  background: rgba(13, 48, 94, .45);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+#assistant-chat .chat-history-list .chat-history-item-actions button:hover,
+#assistant-chat .chat-history-list .history-actions button:hover,
+#assistant-chat .chat-history-list .chat-history-controls button:hover,
+#assistant-chat .chat-history-list button[data-action="rename"]:hover {
+  color: white;
+  border-color: rgba(91, 197, 255, .58);
+  background: rgba(24, 93, 160, .58);
+}
+
+#assistant-chat .chat-history-list button[data-action="delete"] {
+  color: #ffb4bf;
+  border-color: rgba(255, 126, 147, .2);
+  background: rgba(94, 27, 47, .24);
+}
+
+#assistant-chat .chat-history-list button[data-action="delete"]:hover {
+  color: #fff;
+  border-color: rgba(255, 126, 147, .6);
+  background: rgba(132, 35, 59, .45);
+}
+
+#assistant-chat .chat-history-list button:focus-visible,
+#assistant-chat .chat-history-actions button:focus-visible {
+  outline: 2px solid #65caff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  #assistant-chat .chat-history-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 13px;
+  }
+
+  #assistant-chat .chat-history-actions {
+    width: 100%;
+  }
+
+  #assistant-chat .chat-history-actions button {
+    flex: 1 1 auto;
+  }
+
+  #assistant-chat .chat-history-list {
+    grid-template-columns: 1fr;
+    max-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #assistant-chat .chat-history-list > *,
+  #assistant-chat .chat-history-actions button {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   INDUSTRIA AI - FIXED WORKSPACE FOUNDATION
+   ========================================== */
+
+.app {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.main {
+  height: 100vh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  flex: 0 0 72px;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* Smooth workspace scrolling */
+.content::-webkit-scrollbar {
+  width: 7px;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: rgba(80, 160, 255, 0.35);
+  border-radius: 10px;
+}
+
+
+/* Professional SVG sidebar icons */
+.nav-item span svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  color: #75d4ff;
+  filter: drop-shadow(0 0 5px rgba(22, 139, 255, 0.45));
+  flex-shrink: 0;
+}
+
+.nav-item.active span svg {
+  color: #ffffff;
+}
+
+
+/* INDUSTRIA AI - Fixed sidebar and visible profile */
+.sidebar {
+  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(80, 160, 255, 0.4) transparent;
+}
+
+.sidebar > * {
+  flex-shrink: 0;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(80, 160, 255, 0.4);
+  border-radius: 10px;
+}
+
+
+/* ==========================================
+   INDUSTRIA AI — BLACK & ELECTRIC BLUE THEME
+   ========================================== */
+
+#assistant-chat .chat-conversation .assistant-bot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(0, 145, 255, 0.19), transparent 48%),
+    linear-gradient(135deg, #050914 0%, #091426 55%, #07101f 100%) !important;
+  border: 1px solid rgba(45, 163, 255, 0.55) !important;
+  border-top-left-radius: 5px;
+  color: #e4f2ff !important;
+  box-shadow:
+    0 0 12px rgba(0, 132, 255, 0.16),
+    0 0 28px rgba(0, 105, 255, 0.10),
+    inset 0 0 22px rgba(0, 115, 255, 0.07) !important;
+  animation: industriaBlueGlow 4s ease-in-out infinite alternate;
+}
+
+#assistant-chat .chat-conversation .assistant-bot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(44, 174, 255, 0.09) 45%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: industriaBlueShimmer 7s linear infinite;
+  z-index: -1;
+}
+
+#assistant-chat .chat-conversation .assistant-bot strong {
+  color: #65caff !important;
+  text-shadow: 0 0 10px rgba(45, 174, 255, 0.45);
+}
+
+#assistant-chat .chat-conversation .assistant-bot p {
+  color: #e4f2ff !important;
+}
+
+@keyframes industriaBlueGlow {
+  from {
+    box-shadow: 0 0 10px rgba(0, 132, 255, 0.13),
+                0 0 20px rgba(0, 105, 255, 0.08);
+  }
+  to {
+    box-shadow: 0 0 16px rgba(0, 155, 255, 0.27),
+                0 0 34px rgba(0, 105, 255, 0.16);
+  }
+}
+
+@keyframes industriaBlueShimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -150% 0; }
+}
+
+
+/* INDUSTRIA AI - Chat layout and response visibility fix */
+#assistant-chat .chat-app {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px);
+  min-height: 600px;
+  max-height: 900px;
+  overflow: hidden;
+}
+
+#assistant-chat .chat-conversation {
+  flex: 1 1 auto;
+  min-height: 180px;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+#assistant-chat .chat-conversation > .assistant-message {
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+#assistant-chat .chat-starters,
+#assistant-chat .assistant-compose,
+#assistant-chat .chat-disclaimer {
+  flex-shrink: 0;
+}
+
+#assistant-chat .assistant-compose {
+  position: relative;
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  #assistant-chat .chat-app {
+    height: calc(100dvh - 90px);
+    min-height: 520px;
+    max-height: none;
+  }
+
+  #assistant-chat .chat-conversation {
+    min-height: 160px;
+  }
+}
+
+
+/* INDUSTRIA AI - Full chat history visibility */
+#assistant-chat {
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+}
+
+#assistant-chat .chat-app {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 650px;
+  max-height: none;
+  overflow: visible;
+}
+
+#assistant-chat .chat-history-toolbar {
+  flex-shrink: 0;
+}
+
+#assistant-chat .chat-history-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#assistant-chat .chat-conversation {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  min-height: 350px;
+  max-height: 65vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 24px clamp(5px, 5vw, 65px);
+  scroll-behavior: smooth;
+}
+
+#assistant-chat .chat-conversation > .assistant-message {
+  flex-shrink: 0;
+  width: fit-content;
+  max-width: min(85%, 850px);
+  max-height: none;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+#assistant-chat .chat-conversation .assistant-message p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#assistant-chat .chat-starters,
+#assistant-chat .assistant-compose,
+#assistant-chat .chat-disclaimer {
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  #assistant-chat .chat-app {
+    min-height: 600px;
+  }
+
+  #assistant-chat .chat-conversation {
+    min-height: 300px;
+    max-height: 60vh;
+  }
+
+  #assistant-chat .chat-conversation > .assistant-message {
+    max-width: 96%;
+  }
+}
+
+
+/* INDUSTRIA AI - Auto Annotation */
+#autoAnnotate {
+  background: linear-gradient(135deg, #1768d5, #13a9df);
+  color: #ffffff;
+  border: 1px solid rgba(120, 190, 255, .5);
+}
+
+#autoAnnotate:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.ai-prediction-panel {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(100, 160, 255, .25);
+}
+
+.ai-prediction-panel h3 {
+  color: #83caff;
+}
+
+#aiModelNotice {
+  padding: 10px;
+  border: 1px solid rgba(255, 190, 90, .3);
+  border-radius: 9px;
+  background: rgba(130, 83, 20, .15);
+  color: #ffd28a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#aiPredictionStatus {
+  color: #9fc9f5;
+  font-size: 12px;
+}
+
+.ai-prediction-item {
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid rgba(93, 169, 255, .3);
+  border-radius: 11px;
+  background: rgba(13, 39, 82, .65);
+}
+
+.ai-prediction-item strong {
+  color: #e8f5ff;
+}
+
+.ai-prediction-item small {
+  display: block;
+  margin-top: 5px;
+  color: #91bce9;
+}
+
+.ai-prediction-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ai-prediction-actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.ai-accept-button {
+  color: #b9ffda;
+  background: rgba(22, 145, 92, .2);
+  border: 1px solid rgba(65, 210, 145, .45);
+}
+
+.ai-reject-button {
+  color: #ffb8c0;
+  background: rgba(180, 50, 70, .15);
+  border: 1px solid rgba(255, 100, 120, .35);
+}
