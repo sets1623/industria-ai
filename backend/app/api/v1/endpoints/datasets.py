@@ -1,8 +1,10 @@
-from pathlib import Path
+﻿from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.parse import quote
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, Field
 
@@ -20,6 +22,7 @@ from app.services.dataset_service import (
 )
 from app.services.dataset_analysis_service import analyze_csv
 from app.services.industrial_intelligence_service import validate_industrial_csv
+from app.services.upload_service import upload_file, get_file_path, delete_file
 
 
 class IndustrialIntelligenceConfig(BaseModel):
@@ -34,9 +37,6 @@ class IndustrialIntelligenceConfig(BaseModel):
 
 router = APIRouter()
 
-UPLOAD_DIR = Path(__file__).resolve().parents[5] / "storage" / "uploads"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-
 ALLOWED_TYPES = {
     ".jpg": "image",
     ".jpeg": "image",
@@ -47,6 +47,46 @@ ALLOWED_TYPES = {
     ".csv": "sensor_data",
     ".pdf": "document",
 }
+
+
+def _stream_stored_file(
+    stored_filename: str,
+    content_type: str,
+    download_name: str | None = None,
+):
+    file_context = get_file_path(stored_filename)
+
+    try:
+        path = file_context.__enter__()
+    except FileNotFoundError:
+        raise HTTPException(
+            status_code=404,
+            detail="Stored file not found.",
+        )
+
+    def file_iterator():
+        try:
+            with path.open("rb") as handle:
+                while True:
+                    chunk = handle.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    yield chunk
+        finally:
+            file_context.__exit__(None, None, None)
+
+    headers = {}
+
+    if download_name:
+        headers["Content-Disposition"] = (
+            f"attachment; filename*=UTF-8''{quote(download_name, safe='')}"
+        )
+
+    return StreamingResponse(
+        file_iterator(),
+        media_type=content_type,
+        headers=headers,
+    )
 
 
 @router.get("/", response_model=list[DatasetResponse])
@@ -69,7 +109,7 @@ async def upload_dataset(
     if not name.strip() or len(name) > 120:
         raise HTTPException(
             status_code=400,
-            detail="Dataset name must contain 1–120 characters.",
+            detail="Dataset name must contain 1-120 characters.",
         )
 
     project = (
@@ -97,11 +137,20 @@ async def upload_dataset(
 
     max_bytes = settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024
     stored_filename = f"{uuid4().hex}{extension}"
-    destination = UPLOAD_DIR / stored_filename
     total_size = 0
+    temporary_path = None
+    uploaded = False
 
     try:
-        with destination.open("wb") as output:
+        with NamedTemporaryFile(
+            mode="wb",
+            suffix=extension,
+            prefix="industria-upload-",
+            delete=False,
+        ) as temporary_file:
+            temporary_path = Path(temporary_file.name)
+
+        with temporary_path.open("wb") as output:
             while True:
                 chunk = await file.read(1024 * 1024)
 
@@ -124,13 +173,22 @@ async def upload_dataset(
                 detail="Empty files cannot be uploaded.",
             )
 
+        content_type = file.content_type or "application/octet-stream"
+
+        upload_file(
+            temporary_path,
+            stored_filename,
+            content_type,
+        )
+        uploaded = True
+
         dataset = Dataset(
             project_id=project_id,
             name=name.strip(),
             original_filename=Path(file.filename or "upload").name[:255],
             stored_filename=stored_filename,
             data_type=ALLOWED_TYPES[extension],
-            content_type=file.content_type or "application/octet-stream",
+            content_type=content_type,
             file_size=total_size,
             description=description.strip(),
         )
@@ -144,12 +202,18 @@ async def upload_dataset(
     except Exception:
         db.rollback()
 
-        if destination.exists():
-            destination.unlink()
+        if uploaded:
+            try:
+                delete_file(stored_filename)
+            except Exception:
+                pass
 
         raise
 
     finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+
         await file.close()
 
 
@@ -164,15 +228,10 @@ def download_dataset(
     if dataset is None:
         raise HTTPException(status_code=404, detail="Dataset not found.")
 
-    path = UPLOAD_DIR / dataset.stored_filename
-
-    if not path.is_file():
-        raise HTTPException(status_code=404, detail="Stored file not found.")
-
-    return FileResponse(
-        path,
-        filename=dataset.original_filename,
-        media_type=dataset.content_type,
+    return _stream_stored_file(
+        dataset.stored_filename,
+        dataset.content_type,
+        dataset.original_filename,
     )
 
 
@@ -187,12 +246,8 @@ def remove_dataset(
     if dataset is None:
         raise HTTPException(status_code=404, detail="Dataset not found.")
 
-    path = UPLOAD_DIR / dataset.stored_filename
-
+    delete_file(dataset.stored_filename)
     delete_dataset(db, dataset)
-
-    if path.is_file():
-        path.unlink()
 
     return {"message": "Dataset deleted successfully."}
 
@@ -214,12 +269,10 @@ def preview_dataset(
             detail="Only image datasets can be previewed.",
         )
 
-    path = UPLOAD_DIR / dataset.stored_filename
-
-    if not path.is_file():
-        raise HTTPException(status_code=404, detail="Stored image not found.")
-
-    return FileResponse(path, media_type=dataset.content_type)
+    return _stream_stored_file(
+        dataset.stored_filename,
+        dataset.content_type,
+    )
 
 
 @router.get("/{dataset_id}/analysis")
@@ -239,16 +292,9 @@ def analyze_dataset(
             detail="Analysis is currently available only for CSV datasets.",
         )
 
-    path = UPLOAD_DIR / dataset.stored_filename
-
-    if not path.is_file():
-        raise HTTPException(
-            status_code=404,
-            detail="Stored dataset file not found.",
-        )
-
     try:
-        return analyze_csv(path)
+        with get_file_path(dataset.stored_filename) as path:
+            return analyze_csv(path)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
     except FileNotFoundError:
@@ -276,19 +322,12 @@ def run_industrial_intelligence(
             detail="Industrial intelligence is currently available only for CSV datasets.",
         )
 
-    path = UPLOAD_DIR / dataset.stored_filename
-
-    if not path.is_file():
-        raise HTTPException(
-            status_code=404,
-            detail="Stored dataset file not found.",
-        )
-
     try:
-        return validate_industrial_csv(
-            path,
-            config.model_dump(exclude_none=True),
-        )
+        with get_file_path(dataset.stored_filename) as path:
+            return validate_industrial_csv(
+                path,
+                config.model_dump(exclude_none=True),
+            )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
     except FileNotFoundError:

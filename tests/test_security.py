@@ -12,7 +12,7 @@ from app.core.security import create_access_token
 from app.models.user import User
 from app.models.project import Project
 from app.models.dataset import Dataset
-from app.api.v1.endpoints import datasets as datasets_endpoint
+from app.services import upload_service
 
 
 @pytest.fixture
@@ -44,7 +44,7 @@ def security_environment(tmp_path, monkeypatch):
 
     upload_dir = tmp_path / "uploads"
     upload_dir.mkdir()
-    monkeypatch.setattr(datasets_endpoint, "UPLOAD_DIR", upload_dir)
+    monkeypatch.setattr(upload_service, "UPLOAD_DIR", upload_dir)
 
     db = TestSession()
 

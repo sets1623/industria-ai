@@ -18,3 +18,5 @@ httpx
 email-validator
 
 onnxruntime
+
+supabase==2.34.1

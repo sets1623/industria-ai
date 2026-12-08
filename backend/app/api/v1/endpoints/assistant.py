@@ -1,5 +1,4 @@
 from datetime import datetime, timezone
-from pathlib import Path
 import httpx
 
 from app.core.config import settings
@@ -14,10 +13,10 @@ from app.models.user import User
 from app.models.conversation import Conversation, AssistantMessage
 from app.services.dataset_service import get_dataset
 from app.services.dataset_analysis_service import analyze_csv
+from app.services.upload_service import get_file_path
 
 
 router = APIRouter()
-UPLOAD_DIR = Path(__file__).resolve().parents[5] / "storage" / "uploads"
 
 
 class AssistantRequest(BaseModel):
@@ -279,13 +278,15 @@ def assistant_chat(
             detail="The assistant currently supports CSV datasets.",
         )
 
-    path = UPLOAD_DIR / dataset.stored_filename
-    if not path.is_file():
-        db.rollback()
-        raise HTTPException(status_code=404, detail="Stored dataset file not found.")
-
     try:
-        analysis = analyze_csv(path)
+        with get_file_path(dataset.stored_filename) as path:
+            analysis = analyze_csv(path)
+    except FileNotFoundError:
+        db.rollback()
+        raise HTTPException(
+            status_code=404,
+            detail="Stored dataset file not found.",
+        )
     except ValueError as exc:
         db.rollback()
         raise HTTPException(status_code=422, detail=str(exc))
@@ -293,51 +294,77 @@ def assistant_chat(
     overview = analysis["overview"]
     dimensions = analysis["quality_dimensions"]
     metrics = analysis["quality_metrics"]
-    message = request.message.lower()
 
-    answer = (
-        f"I analysed {dataset.original_filename}. "
-        f"The dataset contains {overview['rows']} rows and "
-        f"{overview['columns']} columns. "
-        f"Its current data quality score is {overview['quality_score']}%. "
-        f"There are {overview['missing_cells']} missing cells, "
-        f"{overview['duplicate_rows']} duplicate rows and "
-        f"{overview['anomaly_count']} statistical outliers. "
+    # Prepare verified dataset information for the AI.
+    analysis_context = {
+        "dataset": dataset.original_filename,
+        "analysis_scope": analysis["analysis_scope"],
+        "overview": overview,
+        "quality_dimensions": dimensions,
+        "quality_metrics": metrics,
+        "columns": analysis["columns"][:100],
+        "recommendations": analysis["recommendations"],
+        "preview": analysis["preview"],
+        "notice": analysis["notice"],
+    }
+
+    import json
+
+    dataset_context = json.dumps(
+        analysis_context,
+        ensure_ascii=True,
+        default=str,
     )
 
-    if "missing" in message:
-        answer += (
-            f"The analysis detected {overview['missing_cells']} missing cells. "
-            "Review these values before using the dataset for model training."
+    # Load previous messages from this dataset conversation.
+    history = (
+        db.query(AssistantMessage)
+        .filter(
+            AssistantMessage.conversation_id == conversation.id,
+            AssistantMessage.dataset_id == dataset.id,
         )
-    elif "duplicate" in message:
-        answer += (
-            f"There are {overview['duplicate_rows']} duplicate rows. "
-            "Review them before deciding whether they should be removed."
-        )
-    elif "anomal" in message or "outlier" in message:
-        answer += (
-            f"The analysis detected {overview['anomaly_count']} statistical "
-            "outliers. These are indicators for review, not confirmed "
-            "equipment faults."
-        )
-    elif "column" in message:
-        column_details = [
-            f"{column['name']} ({column['data_type']}): "
-            f"quality {column['quality_score']}%, "
-            f"{column['quality_issue_count']} quality issues"
-            for column in analysis["columns"]
-        ]
-        answer += " Column details: " + "; ".join(column_details)
-    elif "recommend" in message or "improve" in message:
-        answer += " Recommendations: " + " ".join(analysis["recommendations"])
-    else:
-        answer += " Quality dimensions: " + "; ".join(
-            f"{name}: {details['score']}%"
-            if details["score"] is not None
-            else f"{name}: Not applicable"
-            for name, details in dimensions.items()
-        )
+        .order_by(AssistantMessage.id.asc())
+        .all()
+    )
+
+    messages = [{
+        "role": "system",
+        "content": (
+            "You are INDUSTRIA AI, an intelligent industrial data analysis "
+            "and quality-assurance assistant. The user has selected a CSV "
+            "dataset. Answer their actual question using the supplied "
+            "dataset analysis as your evidence.\n\n"
+            "Rules:\n"
+            "1. Use the supplied dataset facts, column statistics and preview.\n"
+            "2. Never invent values, columns, calculations or findings.\n"
+            "3. If the requested information is unavailable, explain what "
+            "additional data or analysis is needed.\n"
+            "4. Distinguish measured dataset facts from suggestions or "
+            "inferences.\n"
+            "5. Statistical outliers are indicators for review, not "
+            "confirmed equipment faults.\n"
+            "6. Give clear, practical explanations suitable for industrial "
+            "engineering and data-quality work.\n"
+            "7. Use previous messages to understand follow-up questions.\n"
+            "8. Do not repeat the same general summary unless the user asks "
+            "for an overview.\n\n"
+            "CURRENT DATASET ANALYSIS (JSON):\n"
+            + dataset_context
+        ),
+    }]
+
+    messages.extend(
+        {"role": item.role, "content": item.content}
+        for item in history[-12:]
+        if item.role in ("user", "assistant")
+    )
+
+    messages.append({
+        "role": "user",
+        "content": request.message,
+    })
+
+    answer = _ask_openrouter(messages)
 
     db.add(AssistantMessage(
         conversation_id=conversation.id,

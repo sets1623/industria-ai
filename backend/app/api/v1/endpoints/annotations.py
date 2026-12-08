@@ -1,4 +1,4 @@
-import io
+﻿import io
 import json
 import zipfile
 from pathlib import Path
@@ -17,10 +17,9 @@ from app.services.annotation_service import (
     create_annotation,
     delete_annotation,
 )
+from app.services.upload_service import get_file_path
 
 router = APIRouter()
-
-UPLOAD_DIR = Path(__file__).resolve().parents[5] / "storage" / "uploads"
 
 
 @router.get("/", response_model=list[AnnotationResponse])
@@ -80,14 +79,6 @@ def export_yolo(
             detail="YOLO export is available only for image datasets.",
         )
 
-    image_path = UPLOAD_DIR / dataset.stored_filename
-
-    if not image_path.is_file():
-        raise HTTPException(
-            status_code=404,
-            detail="Stored image file not found.",
-        )
-
     annotations = list_annotations(db, dataset_id, current_user.id)
 
     classes = sorted({item.class_name for item in annotations})
@@ -134,30 +125,38 @@ def export_yolo(
 
     zip_buffer = io.BytesIO()
 
-    with zipfile.ZipFile(
-        zip_buffer,
-        mode="w",
-        compression=zipfile.ZIP_DEFLATED,
-    ) as archive:
+    try:
+        with get_file_path(dataset.stored_filename) as image_path:
+            with zipfile.ZipFile(
+                zip_buffer,
+                mode="w",
+                compression=zipfile.ZIP_DEFLATED,
+            ) as archive:
 
-        archive.write(
-            image_path,
-            arcname=f"images/{image_filename}",
-        )
+                archive.write(
+                    image_path,
+                    arcname=f"images/{image_filename}",
+                )
 
-        archive.writestr(
-            f"labels/{label_filename}",
-            labels_content,
-        )
+                archive.writestr(
+                    f"labels/{label_filename}",
+                    labels_content,
+                )
 
-        archive.writestr(
-            "classes.txt",
-            "\n".join(classes) + ("\n" if classes else ""),
-        )
+                archive.writestr(
+                    "classes.txt",
+                    "\n".join(classes) + ("\n" if classes else ""),
+                )
 
-        archive.writestr(
-            "data.yaml",
-            data_yaml,
+                archive.writestr(
+                    "data.yaml",
+                    data_yaml,
+                )
+
+    except FileNotFoundError:
+        raise HTTPException(
+            status_code=404,
+            detail="Stored image file not found.",
         )
 
     zip_buffer.seek(0)

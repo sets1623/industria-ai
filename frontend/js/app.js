@@ -1031,10 +1031,10 @@ document.addEventListener("DOMContentLoaded", () => {
                   <tr>
                     <td>${escapeHTML(sensor.column)}</td>
                     <td>${escapeHTML(sensor.numeric_readings)}</td>
-                    <td>${escapeHTML(sensor.minimum ?? "—")}</td>
+                    <td>${escapeHTML(sensor.minimum ?? "-")}</td>
                     <td>${escapeHTML(sensor.maximum ?? "—")}</td>
                     <td>${sensor.engineering_limits_configured ? "Configured" : "Not configured"}</td>
-                    <td>${escapeHTML((sensor.alerts || []).length)}</td>
+                    <td>${escapeHTML(sensor.alerts ?? 0)}</td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1111,7 +1111,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     } finally {
       runIndustrialButton.disabled = false;
-      runIndustrialButton.textContent = "Run Industrial Intelligence →";
+      runIndustrialButton.textContent = "Run Industrial Intelligence";
     }
   });
 

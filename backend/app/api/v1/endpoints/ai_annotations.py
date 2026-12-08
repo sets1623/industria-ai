@@ -1,6 +1,4 @@
-﻿from pathlib import Path
-
-from fastapi import APIRouter, Depends, HTTPException
+﻿from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -9,11 +7,10 @@ from app.database.session import get_db
 from app.models.user import User
 from app.services.dataset_service import get_dataset
 from app.services.ai_detection_service import detect_objects
+from app.services.upload_service import get_file_path
 
 
 router = APIRouter()
-
-UPLOAD_DIR = Path(__file__).resolve().parents[5] / "storage" / "uploads"
 
 
 class AIPrediction(BaseModel):
@@ -56,20 +53,20 @@ def predict_dataset(
             detail="AI object detection is available only for image datasets.",
         )
 
-    image_path = UPLOAD_DIR / dataset.stored_filename
+    try:
+        with get_file_path(dataset.stored_filename) as image_path:
+            try:
+                predictions = detect_objects(image_path)
+            except FileNotFoundError:
+                raise HTTPException(
+                    status_code=503,
+                    detail="The YOLO model file is unavailable.",
+                )
 
-    if not image_path.is_file():
+    except FileNotFoundError:
         raise HTTPException(
             status_code=404,
             detail="Stored image file not found.",
-        )
-
-    try:
-        predictions = detect_objects(image_path)
-    except FileNotFoundError:
-        raise HTTPException(
-            status_code=503,
-            detail="The YOLO model file is unavailable.",
         )
     except ValueError as exc:
         raise HTTPException(

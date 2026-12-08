@@ -1,4 +1,4 @@
-import pytest
+﻿import pytest
 
 from app.services.dataset_analysis_service import analyze_csv
 
@@ -18,7 +18,7 @@ def test_quality_dimensions_and_anomaly_detection(tmp_path):
     result = analyze_csv(csv_file)
 
     assert result["analysis_status"] == "completed"
-    assert result["analysis_version"] == "3.0"
+    assert result["analysis_version"] == "3.1"
 
     dimensions = result["quality_dimensions"]
 

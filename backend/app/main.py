@@ -57,4 +57,5 @@ app.mount(
 
 @app.on_event("startup")
 def initialize_database():
+    settings.validate_runtime_config()
     Base.metadata.create_all(bind=engine)
