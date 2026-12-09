@@ -89,6 +89,8 @@ Statistical anomalies are review indicators, not automatic diagnoses of equipmen
                                 YOLO ONNX
 ```
 
+**Detailed architecture:** [View System Architecture](docs/architecture/system-architecture.md)
+
 ## Live Demo
 
 Visit: https://industria-ai.pages.dev/
