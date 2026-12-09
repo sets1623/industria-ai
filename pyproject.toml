@@ -1,3 +1,28 @@
+[project]
+name = "industria-ai"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "pydantic-settings",
+    "python-multipart",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "alembic",
+    "numpy",
+    "pandas",
+    "opencv-python-headless",
+    "Pillow",
+    "python-jose[cryptography]",
+    "pwdlib[argon2]",
+    "httpx",
+    "email-validator",
+    "onnxruntime",
+    "supabase==2.34.1",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
