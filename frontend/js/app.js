@@ -11,7 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
      1. SHARED API AND UTILITY FUNCTIONS
      ========================================================== */
 
-  const API_BASE = window.location.origin;
+  const API_BASE = (
+    window.INDUSTRIA_CONFIG?.API_BASE_URL || window.location.origin
+  ).replace(/\/+$/, "");
 
   const API = {
     projects: "/api/v1/projects/",
@@ -68,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
       headers.set("Authorization", `Bearer ${accessToken}`);
     }
 
-    const response = await fetch(url, { headers });
+    const response = await fetch(new URL(url, API_BASE), { headers });
 
     if (!response.ok) {
       let message = `File request failed (${response.status}).`;
