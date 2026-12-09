@@ -1,4 +1,4 @@
-import pytest
+﻿import pytest
 
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -9,6 +9,7 @@ from app.main import app
 from app.database.base import Base
 from app.database.session import get_db
 from app.core.security import create_access_token
+from app.core.rate_limit import reset_rate_limits
 from app.models.user import User
 from app.models.project import Project
 from app.models.dataset import Dataset
@@ -17,6 +18,7 @@ from app.services import upload_service
 
 @pytest.fixture
 def security_environment(tmp_path, monkeypatch):
+    reset_rate_limits()
     database_path = tmp_path / "security_test.db"
 
     test_engine = create_engine(
@@ -362,3 +364,4 @@ def test_owner_can_create_and_view_own_annotation(security_environment):
     assert response.status_code == 200
     assert len(response.json()) == 1
     assert response.json()[0]["class_name"] == "defect"
+
