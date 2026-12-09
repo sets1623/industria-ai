@@ -1,4 +1,4 @@
-fastapi
+﻿fastapi
 uvicorn[standard]
 pydantic
 pydantic-settings
@@ -9,7 +9,6 @@ alembic
 numpy
 pandas
 opencv-python-headless
-scikit-learn
 Pillow
 python-jose[cryptography]
 pwdlib[argon2]

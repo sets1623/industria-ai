@@ -1,4 +1,4 @@
-﻿from contextlib import contextmanager
+from contextlib import contextmanager
 from pathlib import Path
 from shutil import copyfile
 from tempfile import NamedTemporaryFile
@@ -9,7 +9,8 @@ from app.core.config import settings
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 UPLOAD_DIR = PROJECT_ROOT / "storage" / "uploads"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+if settings.STORAGE_BACKEND.strip().lower() == "local":
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 _supabase_client = None
 
