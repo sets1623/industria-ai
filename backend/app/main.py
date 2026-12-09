@@ -17,7 +17,10 @@ FRONTEND_DIR = ROOT_DIR / "frontend"
 app = FastAPI(
     title=settings.APP_NAME,
     version="0.1.0",
-    description="Industrial Data Annotation and Quality Intelligence Platform"
+    description="Industrial Data Annotation and Quality Intelligence Platform",
+    docs_url="/docs" if settings.APP_ENV != "production" else None,
+    redoc_url="/redoc" if settings.APP_ENV != "production" else None,
+    openapi_url="/openapi.json" if settings.APP_ENV != "production" else None,
 )
 
 app.add_middleware(
